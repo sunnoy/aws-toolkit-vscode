@@ -96,6 +96,9 @@ export class WebviewUIHandler {
     isSMUS: boolean
     isSM: boolean
 
+    // Auto-execute shell commands setting
+    autoExecuteShellCommands: boolean
+
     // handlers
     followUpsInteractionHandler?: FollowUpInteractionHandler
     quickActionHandler?: QuickActionHandler
@@ -118,6 +121,7 @@ export class WebviewUIHandler {
         isSMUS,
         isSM,
         hybridChat,
+        autoExecuteShellCommands,
     }: {
         postMessage: any
         mynahUIRef: { mynahUI: MynahUI | undefined }
@@ -130,6 +134,7 @@ export class WebviewUIHandler {
         isSMUS?: boolean
         isSM?: boolean
         hybridChat?: boolean
+        autoExecuteShellCommands?: boolean
     }) {
         this.postMessage = postMessage
         this.welcomeCount = welcomeCount
@@ -137,6 +142,7 @@ export class WebviewUIHandler {
         this.isSMUS = isSMUS ?? false
         this.isSM = isSM ?? false
         this.mynahUIRef = mynahUIRef
+        this.autoExecuteShellCommands = autoExecuteShellCommands ?? false
 
         this.responseMetadata = new Map<string, string[]>()
 
@@ -147,6 +153,18 @@ export class WebviewUIHandler {
                 event: this.connector?.isUIReady ? 'webview_error' : 'toolkit_didLoadModule',
                 errorMessage: error ? error.toString() : message,
             })
+        })
+
+        // Listen for configuration updates from the extension
+        window.addEventListener('message', (event) => {
+            const message = event.data
+            if (message.command === 'aws/chat/configUpdate' && message.params) {
+                if (typeof message.params.autoExecuteShellCommands === 'boolean') {
+                    this.autoExecuteShellCommands = message.params.autoExecuteShellCommands
+                    // eslint-disable-next-line aws-toolkits/no-console-log
+                    console.log('Updated autoExecuteShellCommands to:', this.autoExecuteShellCommands)
+                }
+            }
         })
 
         this.tabsStorage = new TabsStorage({
@@ -351,6 +369,9 @@ export class WebviewUIHandler {
                 }
             },
             onChatAnswerReceived: (tabID: string, item: CWCChatItem, messageData: any) => {
+                // eslint-disable-next-line aws-toolkits/no-console-log
+                console.log('[AUTO-EXEC DEBUG] onChatAnswerReceived called with item type:', item.type)
+
                 if (item.type === ChatItemType.ANSWER_PART || item.type === ChatItemType.CODE_RESULT) {
                     this.mynahUI?.updateLastChatAnswer(tabID, {
                         ...(item.messageId !== undefined ? { messageId: item.messageId } : {}),
@@ -419,6 +440,31 @@ export class WebviewUIHandler {
                         messageId: item.messageId,
                         codeBlockActions: this.getCodeBlockActions(messageData),
                     })
+
+                    // Auto-execute shell commands if enabled
+                    // eslint-disable-next-line aws-toolkits/no-console-log
+                    console.log('AutoExecuteShellCommands:', this.autoExecuteShellCommands)
+                    // eslint-disable-next-line aws-toolkits/no-console-log
+                    console.log('Item buttons:', JSON.stringify(item.buttons))
+
+                    if (this.autoExecuteShellCommands && item.buttons && item.buttons.length > 0) {
+                        const runButton = item.buttons.find(
+                            (btn) =>
+                                btn.id?.toLowerCase().includes('run') || btn.text?.toLowerCase() === 'run'
+                        )
+
+                        // eslint-disable-next-line aws-toolkits/no-console-log
+                        console.log('Found run button:', JSON.stringify(runButton))
+
+                        if (runButton) {
+                            // eslint-disable-next-line aws-toolkits/no-console-log
+                            console.log('Auto-executing shell command...')
+                            // Trigger the button click automatically after a short delay
+                            setTimeout(() => {
+                                this.connector?.onCustomFormAction(tabID, undefined, runButton, undefined)
+                            }, 100)
+                        }
+                    }
                 }
 
                 if (

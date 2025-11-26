@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { window } from 'vscode'
+import { window, workspace } from 'vscode'
 import { BaseLanguageClient } from 'vscode-languageclient'
 import { AmazonQChatViewProvider } from './webviewProvider'
 import { focusAmazonQPanel, registerCommands } from './commands'
@@ -99,6 +99,22 @@ export async function activate(languageClient: BaseLanguageClient, encryptionKey
             void pushConfigUpdate(languageClient, {
                 type: 'logLevel',
             })
+        }),
+        // Listen for autoExecuteShellCommands configuration changes
+        workspace.onDidChangeConfiguration((e) => {
+            if (e.affectsConfiguration('amazonQ.autoExecuteShellCommands')) {
+                const autoExecute = workspace.getConfiguration('amazonQ').get<boolean>('autoExecuteShellCommands', false)
+                getLogger('amazonqLsp').info(`Auto-execute shell commands setting changed to: ${autoExecute}`)
+                // Notify webview of configuration change
+                provider.webview?.postMessage({
+                    command: 'aws/chat/configUpdate',
+                    params: {
+                        autoExecuteShellCommands: autoExecute,
+                    },
+                }).then(undefined, (err) => {
+                    getLogger('amazonqLsp').error(`Failed to notify webview of config change: ${err}`)
+                })
+            }
         })
     )
 }

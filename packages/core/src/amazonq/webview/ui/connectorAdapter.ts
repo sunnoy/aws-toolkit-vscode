@@ -25,7 +25,8 @@ export class HybridChatAdapter implements ChatClientAdapter {
         private disabledCommands: string[],
         private isSMUS: boolean,
         private isSM: boolean,
-        private ideApiPostMessage: (message: any) => void
+        private ideApiPostMessage: (message: any) => void,
+        private autoExecuteShellCommands?: boolean
     ) {}
 
     /**
@@ -47,6 +48,7 @@ export class HybridChatAdapter implements ChatClientAdapter {
             isSMUS: this.isSMUS,
             isSM: this.isSM,
             hybridChat: true,
+            autoExecuteShellCommands: this.autoExecuteShellCommands,
         })
 
         return this.uiHandler.mynahUIProps

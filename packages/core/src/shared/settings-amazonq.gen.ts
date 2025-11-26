@@ -38,7 +38,8 @@ export const amazonqSettings = {
     "amazonQ.workspaceIndexIgnoreFilePatterns": {},
     "amazonQ.ignoredSecurityIssues": {},
     "amazonQ.proxy.certificateAuthority": {},
-    "amazonQ.proxy.enableProxyAndCertificateAutoDiscovery": {}
+    "amazonQ.proxy.enableProxyAndCertificateAutoDiscovery": {},
+    "amazonQ.autoExecuteShellCommands": {}
 }
 
 export default amazonqSettings

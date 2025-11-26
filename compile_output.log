@@ -1,0 +1,556 @@
+
+> root@0.0.1 compile
+> npm run compile -w packages/
+
+
+> amazon-q-vscode@1.107.1-SNAPSHOT compile
+> npm run clean && npm run buildScripts && webpack
+
+
+> amazon-q-vscode@1.107.1-SNAPSHOT clean
+> ts-node ../../scripts/clean.ts dist/ LICENSE NOTICE
+
+
+> amazon-q-vscode@1.107.1-SNAPSHOT buildScripts
+> npm run generateNonCodeFiles && npm run copyFiles && npm run generateIcons && npm run generateSettings && tsc -p ./ --noEmit
+
+
+> amazon-q-vscode@1.107.1-SNAPSHOT generateNonCodeFiles
+> ts-node ../../scripts/generateNonCodeFiles.ts
+
+
+> amazon-q-vscode@1.107.1-SNAPSHOT copyFiles
+> ts-node ./scripts/build/copyFiles.ts
+
+`copyFiles.ts` failed
+Error: Copy "/root/Downloads/open-code/aws-toolkit-vscode/node_modules/aws-core-vscode/dist/vue" to "/root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq/dist/vue" failed: ENOENT: no such file or directory, lstat '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/aws-core-vscode/dist/vue'
+    at copy (/root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq/scripts/build/copyFiles.ts:76:15)
+    at Array.map (<anonymous>)
+    at main (/root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq/scripts/build/copyFiles.ts:88:15)
+    at Object.<anonymous> (/root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq/scripts/build/copyFiles.ts:96:6)
+    at Module._compile (node:internal/modules/cjs/loader:1529:14)
+    at Module.m._compile (/usr/local/lib/node_modules/ts-node/src/index.ts:1618:23)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1613:10)
+    at Object.require.extensions.<computed> [as .ts] (/usr/local/lib/node_modules/ts-node/src/index.ts:1621:12)
+    at Module.load (node:internal/modules/cjs/loader:1275:32)
+    at Function.Module._load (node:internal/modules/cjs/loader:1096:12)
+npm ERR! Lifecycle script `copyFiles` failed with error: 
+npm ERR! Error: command failed 
+npm ERR!   in workspace: amazon-q-vscode@1.107.1-SNAPSHOT 
+npm ERR!   at location: /root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq 
+npm ERR! Lifecycle script `buildScripts` failed with error: 
+npm ERR! Error: command failed 
+npm ERR!   in workspace: amazon-q-vscode@1.107.1-SNAPSHOT 
+npm ERR!   at location: /root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq 
+npm ERR! Lifecycle script `compile` failed with error: 
+npm ERR! Error: command failed 
+npm ERR!   in workspace: amazon-q-vscode@1.107.1-SNAPSHOT 
+npm ERR!   at location: /root/Downloads/open-code/aws-toolkit-vscode/packages/amazonq 
+
+> aws-core-vscode@1.0.0 compile
+> npm run clean && npm run buildScripts && npm run compileOnly && webpack
+
+
+> aws-core-vscode@1.0.0 clean
+> ts-node ../../scripts/clean.ts dist/
+
+Could not access '/root/Downloads/open-code/aws-toolkit-vscode/packages/core/dist', probably because it does not exist. Skipping clean for this path.
+
+> aws-core-vscode@1.0.0 buildScripts
+> npm run generateClients && npm run generateIcons && npm run copyFiles
+
+
+> aws-core-vscode@1.0.0 generateClients
+> ts-node ./scripts/build/generateServiceClient.ts
+
+Temp JS SDK Repo location: /root/Downloads/open-code/aws-toolkit-vscode/node_modules/.zzz-awssdk2
+Service Clients to Generate:  ClientTelemetry, CodeWhispererClient, CodeWhispererUserClient, GlueCatalogApi, SQLWorkbench, DataZoneCustomClient
+Updating AWS JS SDK...
+    tag: v2.1692.0
+    git: status=0 output=,966fa6c316dbb11ca9277564ff7120e6b16467f4
+,
+Patching services (ClientTelemetry, CodeWhispererClient, CodeWhispererUserClient, GlueCatalogApi, SQLWorkbench, DataZoneCustomClient) into API Metadata...
+Generating service client typings...
+TypeScript Definitions created.
+
+Integrating clienttelemetry.d.ts ...
+Altering Service Client to fit the codebase...
+Integrating codewhispererclient.d.ts ...
+Altering Service Client to fit the codebase...
+Integrating codewhispereruserclient.d.ts ...
+Altering Service Client to fit the codebase...
+Integrating gluecatalogapi.d.ts ...
+Altering Service Client to fit the codebase...
+Integrating sqlworkbench.d.ts ...
+Altering Service Client to fit the codebase...
+Integrating datazonecustomclient.d.ts ...
+Altering Service Client to fit the codebase...
+Done generating service client(s)
+
+> aws-core-vscode@1.0.0 generateIcons
+> ts-node ../../scripts/generateIcons.ts
+
+Found a clipPath element in the icon "aws-codewhisperer-icon-black" the result may be different than expected.
+Found a clipPath element in the icon "aws-codewhisperer-icon-white" the result may be different than expected.
+Found a clipPath element in the icon "aws-lambda-create-stack" the result may be different than expected.
+Found a clipPath element in the icon "aws-lambda-create-stack-light" the result may be different than expected.
+Font created
+Updated package.json
+
+> aws-core-vscode@1.0.0 copyFiles
+> ts-node ./scripts/build/copyFiles.ts
+
+
+> aws-core-vscode@1.0.0 compileOnly
+> tsc -p ./
+
+main:
+  assets by path *.js 224 KiB
+    assets by chunk 197 KiB (id hint: vendors)
+      asset 542.js 64.2 KiB [emitted] [minimized] (id hint: vendors)
+      asset 776.js 59.3 KiB [emitted] [minimized] (id hint: vendors)
+      asset 370.js 46 KiB [emitted] [minimized] (id hint: vendors)
+      asset 155.js 15.4 KiB [emitted] [minimized] (id hint: vendors)
+      asset 823.js 12.4 KiB [emitted] [minimized] (id hint: vendors)
+    + 7 assets
+  assets by path src/ 8.69 MiB
+    asset src/stepFunctions/asl/aslServer.js 8.07 MiB [emitted] [minimized] (name: src/stepFunctions/asl/aslServer)
+    asset src/awsService/sagemaker/detached-server/server.js 630 KiB [emitted] [minimized] (name: src/awsService/sagemaker/detached-server/server)
+  orphan modules 3.97 MiB [orphan] 2344 modules
+  runtime modules 3.09 KiB 11 modules
+  built modules 12.7 MiB [built]
+    cacheable modules 12.7 MiB
+      javascript modules 12.6 MiB
+        modules by path ../../node_modules/ 11.2 MiB 508 modules
+        modules by path ./src/ 1.36 MiB
+          ./src/stepFunctions/asl/aslServer.ts + 3 modules 18.4 KiB [built] [code generated]
+          ./src/awsService/sagemaker/detached-server/server.ts + 378 modules 1.35 MiB [built] [code generated]
+      json modules 73.9 KiB
+        modules by path ../../node_modules/amazon-states-language-service/out/snippets/*.json 7.44 KiB 2 modules
+        ../../node_modules/amazon-states-language-service/out/json-schema/bundled.json 63 KiB [built] [code generated]
+        ../../node_modules/@aws-sdk/credential-providers/node_modules/@aws-sdk/nested-cl...(truncated) 3.43 KiB [built] [code generated]
+    + 24 modules
+
+  WARNING in ../../node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es/is-crt-available.js 3:78-96
+  Module not found: Error: Can't resolve 'aws-crt' in '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es'
+   @ ../../node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es/index.js 4:0-52 15:25-39
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/runtimeConfig.js 4:0-65 28:70-86
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/SageMakerClient.js 1:0-73 14:24-42
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/index.js 1:0-34 1:0-34
+   @ ./src/awsService/sagemaker/detached-server/utils.ts 6:0-78 55:21-36 56:22-41
+   @ ./src/awsService/sagemaker/detached-server/routes/getSession.ts 5:0-98 26:21-29 27:23-39 28:30-49 30:26-47
+   @ ./src/awsService/sagemaker/detached-server/server.ts 6:0-55 18:13-29
+
+  WARNING in ../../node_modules/vscode-languageserver-types/lib/umd/main.js 3:24-31
+  Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 22:38-76
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 11336:17-68
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 24199:16-23
+  Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 24230:28-47
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 51581:5-44
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/files.js 84:36-54
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/main.js 19:11-29
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFolding.js 7:32-64
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/yamlLanguageService.js 15:22-55
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlSchemaService.js 17:30-63
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 26:28-117
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/files.js 319:15-28
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/main.js 19:11-29
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFolding.js 7:32-64
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/yamlLanguageService.js 15:22-55
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlSchemaService.js 17:30-63
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 26:28-117
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ./src/stepFunctions/asl/aslServer.ts 9:0-14:40 44:29-54 47:22-50 49:29-54 52:22-50 54:36-48 63:27-52 68:27-52
+
+  WARNING in configuration
+  The 'mode' option has not been set, webpack will fallback to 'production' for this value.
+  Set 'mode' option to 'development' or 'production' to enable defaults for each environment.
+  You can also set it to 'none' to disable any default behavior. Learn more: https://webpack.js.org/configuration/mode/
+
+  8 warnings have detailed information that is not shown.
+  Use 'stats.errorDetails: true' resp. '--stats-error-details' to show it.
+
+  main (webpack 5.95.0) compiled with 9 warnings in 29385 ms
+
+vue:
+  assets by path src/ 6.5 MiB
+    assets by status 6.12 MiB [big] 3 assets
+    assets by path src/awsService/ 84.4 KiB 2 assets
+    assets by path src/login/webview/vue/ 126 KiB 2 assets
+    assets by path src/lambda/vue/ 84.2 KiB 2 assets
+    assets by path src/codecatalyst/vue/ 54.2 KiB 2 assets
+    + 4 assets
+  assets by info 64.5 KiB [immutable]
+    assets by chunk 59.9 KiB (auxiliary name: src/awsService/accessanalyzer/vue/index)
+      asset d711470a03aef31cfaed.woff?1764069337326 59.3 KiB [emitted] [immutable] [from: resources/fonts/aws-toolkit-icons.woff?1764069337326] (auxiliary name: src/awsService/accessanalyzer/vue/index)
+      + 4 assets
+    assets by chunk 4.53 KiB (auxiliary name: src/codewhisperer/views/securityIssue/vue/index)
+      asset aaa84be29a1a587faa19725c24ba8450.svg 940 bytes [emitted] [immutable] [from: resources/images/severity-critical.svg] (auxiliary name: src/codewhisperer/views/securityIssue/vue/index)
+      asset 78eb05cc0ebc771f12770538d9c1e117.svg 932 bytes [emitted] [immutable] [from: resources/images/severity-medium.svg] (auxiliary name: src/codewhisperer/views/securityIssue/vue/index)
+      + 3 assets
+  orphan modules 423 KiB [orphan] 163 modules
+  runtime modules 12.4 KiB 47 modules
+  cacheable modules 4.29 MiB (javascript) 59.5 KiB (asset)
+    modules by path ../../node_modules/ 4.03 MiB 269 modules
+    modules by path ./ 267 KiB (javascript) 59.5 KiB (asset)
+      modules by path ./src/ 214 KiB 38 modules
+      modules by path ./resources/ 53 KiB (javascript) 59.5 KiB (asset)
+        javascript modules 52.8 KiB 5 modules
+        asset modules 126 bytes (javascript) 59.5 KiB (asset) 3 modules
+  modules by path ./src/awsService/ 47.5 KiB
+    ./src/awsService/apigateway/vue/index.ts + 8 modules 12.8 KiB [not cacheable] [built] [code generated]
+    ./src/awsService/accessanalyzer/vue/index.ts + 8 modules 34.7 KiB [not cacheable] [built] [code generated]
+  + 11 modules
+
+  WARNING in configuration
+  The 'mode' option has not been set, webpack will fallback to 'production' for this value.
+  Set 'mode' option to 'development' or 'production' to enable defaults for each environment.
+  You can also set it to 'none' to disable any default behavior. Learn more: https://webpack.js.org/configuration/mode/
+
+  WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+  This can impact web performance.
+  Assets: 
+    src/codewhisperer/views/securityIssue/vue/index.js (1.17 MiB)
+    src/amazonq/webview/ui/amazonq-ui.js (2.48 MiB)
+    src/amazonq/webview/ui/amazonq-ui-connector-adapter.js (2.48 MiB)
+
+  WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+  Entrypoints:
+    src/codewhisperer/views/securityIssue/vue/index (1.17 MiB)
+        src/codewhisperer/views/securityIssue/vue/index.js
+    src/amazonq/webview/ui/amazonq-ui (2.48 MiB)
+        src/amazonq/webview/ui/amazonq-ui.js
+    src/amazonq/webview/ui/amazonq-ui-connector-adapter (2.48 MiB)
+        src/amazonq/webview/ui/amazonq-ui-connector-adapter.js
+
+  WARNING in webpack performance recommendations: 
+  You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+  For more info visit https://webpack.js.org/guides/code-splitting/
+
+  vue (webpack 5.95.0) compiled with 4 warnings in 9240 ms
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT compile
+> npm run clean && npm run buildScripts && webpack
+
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT clean
+> ts-node ../../scripts/clean.ts dist/ LICENSE NOTICE quickStart*
+
+Could not access '/root/Downloads/open-code/aws-toolkit-vscode/packages/toolkit/dist', probably because it does not exist. Skipping clean for this path.
+Could not access '/root/Downloads/open-code/aws-toolkit-vscode/packages/toolkit/LICENSE', probably because it does not exist. Skipping clean for this path.
+Could not access '/root/Downloads/open-code/aws-toolkit-vscode/packages/toolkit/NOTICE', probably because it does not exist. Skipping clean for this path.
+Could not access '/root/Downloads/open-code/aws-toolkit-vscode/packages/toolkit/quickStart*', probably because it does not exist. Skipping clean for this path.
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT buildScripts
+> npm run generateNonCodeFiles && npm run copyFiles && npm run generateIcons && npm run generateSettings && npm run generateConfigurationAttributes && tsc -p ./ --noEmit
+
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT generateNonCodeFiles
+> ts-node ../../scripts/generateNonCodeFiles.ts
+
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT copyFiles
+> ts-node ./scripts/build/copyFiles.ts
+
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT generateIcons
+> ts-node ../../scripts/generateIcons.ts
+
+Found a clipPath element in the icon "aws-codewhisperer-icon-black" the result may be different than expected.
+Found a clipPath element in the icon "aws-codewhisperer-icon-white" the result may be different than expected.
+Found a clipPath element in the icon "aws-lambda-create-stack" the result may be different than expected.
+Found a clipPath element in the icon "aws-lambda-create-stack-light" the result may be different than expected.
+Font created
+Updated package.json
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT generateSettings
+> ts-node ../../scripts/generateSettings.ts
+
+
+> aws-toolkit-vscode@3.89.0-SNAPSHOT generateConfigurationAttributes
+> ts-node ./scripts/build/generateConfigurationAttributes.ts
+
+main:
+  assets by chunk 2.37 MiB (id hint: vendors)
+    asset 6066.js 153 KiB [emitted] [minimized] (id hint: vendors)
+    asset 7057.js 143 KiB [emitted] [minimized] (id hint: vendors)
+    asset 2737.js 126 KiB [emitted] [minimized] (id hint: vendors)
+    asset 2824.js 106 KiB [emitted] [minimized] (id hint: vendors)
+    asset 9845.js 101 KiB [emitted] [minimized] (id hint: vendors)
+    asset 4700.js 67.6 KiB [emitted] [minimized] (id hint: vendors)
+    asset 7038.js 57 KiB [emitted] [minimized] (id hint: vendors)
+    asset 9909.js 48.4 KiB [emitted] [minimized] (id hint: vendors)
+    asset 1134.js 43.6 KiB [emitted] [minimized] (id hint: vendors)
+    asset 8466.js 43.2 KiB [emitted] [minimized] (id hint: vendors)
+    asset 511.js 43.2 KiB [emitted] [minimized] (id hint: vendors)
+    asset 3539.js 42.3 KiB [emitted] [minimized] (id hint: vendors)
+    + 81 assets
+  + 134 assets
+  orphan modules 26.2 MiB [orphan] 17254 modules
+  runtime modules 3.54 KiB 9 modules
+  built modules 72.5 MiB [built]
+    javascript modules 61.1 MiB
+      modules by path ../../node_modules/ 53.4 MiB 3617 modules
+      modules by path ../core/ 7.21 MiB
+        modules by path ../core/dist/src/ 5.58 MiB 782 modules
+        modules by path ../core/node_modules/ 1.63 MiB 43 modules
+      modules by path ../../src.gen/@amzn/codewhisperer-streaming/ 442 KiB 39 modules
+      + 47 modules
+    json modules 11.4 MiB 943 modules
+
+  WARNING in ../../node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es/is-crt-available.js 3:78-96
+  Module not found: Error: Can't resolve 'aws-crt' in '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es'
+   @ ../../node_modules/@amzn/sagemaker-client/node_modules/@aws-sdk/util-user-agent-node/dist-es/index.js 4:0-52 15:25-39
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/runtimeConfig.js 4:0-65 28:70-86
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/SageMakerClient.js 1:0-73 14:24-42
+   @ ../../node_modules/@amzn/sagemaker-client/dist-es/index.js 1:0-34 1:0-34
+   @ ../core/dist/src/awsService/sagemaker/commands.js
+   @ ../core/dist/src/awsService/sagemaker/activation.js 35:19-40
+   @ ../core/dist/src/extensionNode.js 67:22-66
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/adm-zip/util/fileSystem.js 4:31-53
+  Module not found: Error: Can't resolve 'original-fs' in '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/adm-zip/util'
+   @ ../../node_modules/adm-zip/util/utils.js 1:16-47
+   @ ../../node_modules/adm-zip/util/index.js 1:0-35
+   @ ../../node_modules/adm-zip/adm-zip.js 1:14-31
+   @ ../core/dist/src/dev/beta.js 37:34-52
+   @ ../core/dist/src/extensionNode.js 61:26-47
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/keyv/src/index.js 18:14-40
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/cacheable-request/src/index.js 11:13-28
+   @ ../../node_modules/got/dist/source/core/index.js 13:25-53
+   @ ../../node_modules/got/dist/source/create.js 17:15-32
+   @ ../../node_modules/got/dist/source/index.js 14:17-36 131:13-32
+   @ ../core/dist/src/dev/beta.js 38:30-44
+   @ ../core/dist/src/extensionNode.js 61:26-47
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/typescript/lib/typescript.js 3098:22-44
+  Critical dependency: the request of a dependency is an expression
+   @ ../core/dist/src/shared/typescriptLambdaHandlerSearch.js 32:24-45
+   @ ../core/dist/src/shared/codelens/typescriptCodeLensProvider.js 32:40-83
+   @ ../core/dist/src/shared/sam/activation.js 46:36-85
+   @ ../core/dist/src/extensionNode.js 49:21-55
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/typescript/lib/typescript.js 6269:35-54
+  Critical dependency: the request of a dependency is an expression
+   @ ../core/dist/src/shared/typescriptLambdaHandlerSearch.js 32:24-45
+   @ ../core/dist/src/shared/codelens/typescriptCodeLensProvider.js 32:40-83
+   @ ../core/dist/src/shared/sam/activation.js 46:36-85
+   @ ../core/dist/src/extensionNode.js 49:21-55
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/vscode-languageserver-types/lib/umd/main.js 3:24-31
+  Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+   @ ../../node_modules/vscode-languageserver-protocol/lib/common/api.js 23:13-51
+   @ ../../node_modules/vscode-languageserver-protocol/lib/node/main.js 24:13-37
+   @ ../core/dist/src/awsService/cloudformation/commands/openStackTemplate.js 10:41-82
+   @ ../core/dist/src/awsService/cloudformation/extension.js 19:28-67
+   @ ../core/dist/src/extensionNode.js 38:20-68
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/ws/lib/buffer-util.js 117:23-44
+  Module not found: Error: Can't resolve 'bufferutil' in '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/ws/lib'
+   @ ../../node_modules/ws/lib/websocket.js 31:21-45
+   @ ../../node_modules/ws/index.js 3:18-44
+   @ ../core/dist/src/lambda/remoteDebugging/localProxy.js 35:29-42
+   @ ../core/dist/src/lambda/remoteDebugging/ldkClient.js 48:21-44
+   @ ../core/dist/src/lambda/remoteDebugging/ldkController.js 49:20-42
+   @ ../core/dist/src/lambda/activation.js 61:24-66
+   @ ../core/dist/src/extensionNode.js 42:21-51
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/ws/lib/validation.js 122:24-49
+  Module not found: Error: Can't resolve 'utf-8-validate' in '/root/Downloads/open-code/aws-toolkit-vscode/node_modules/ws/lib'
+   @ ../../node_modules/ws/lib/receiver.js 13:43-66
+   @ ../../node_modules/ws/index.js 7:21-46
+   @ ../core/dist/src/lambda/remoteDebugging/localProxy.js 35:29-42
+   @ ../core/dist/src/lambda/remoteDebugging/ldkClient.js 48:21-44
+   @ ../core/dist/src/lambda/remoteDebugging/ldkController.js 49:20-42
+   @ ../core/dist/src/lambda/activation.js 61:24-66
+   @ ../core/dist/src/extensionNode.js 42:21-51
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 11336:17-68
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 24199:16-23
+  Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 24230:28-47
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/prettier/index.js 51581:5-44
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFormatter.js 9:17-36
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 25:24-109
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/files.js 84:36-54
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/main.js 19:11-29
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFolding.js 7:32-64
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/yamlLanguageService.js 15:22-55
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlSchemaService.js 17:30-63
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 26:28-117
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/files.js 319:15-28
+  Critical dependency: the request of a dependency is an expression
+   @ ../../node_modules/yaml-language-server/node_modules/vscode-languageserver/lib/main.js 19:11-29
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlFolding.js 7:32-64
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/yamlLanguageService.js 15:22-55
+   @ ../../node_modules/yaml-language-server/out/server/src/languageservice/services/yamlSchemaService.js 17:30-63
+   @ ../../node_modules/amazon-states-language-service/out/yaml/aslYamlLanguageService.js 26:28-117
+   @ ../../node_modules/amazon-states-language-service/out/service.js 40:33-73
+   @ ../core/dist/src/stepFunctions/utils.js 35:41-82
+   @ ../core/dist/src/stepFunctions/workflowStudio/workflowStudioEditorProvider.js 45:16-35
+   @ ../core/dist/src/stepFunctions/activation.js 47:39-95
+   @ ../core/dist/src/extensionNode.js 53:22-59
+   @ ./src/extensionNode.ts 5:0-94 9:8-20 14:8-22
+
+  WARNING in configuration
+  The 'mode' option has not been set, webpack will fallback to 'production' for this value.
+  Set 'mode' option to 'development' or 'production' to enable defaults for each environment.
+  You can also set it to 'none' to disable any default behavior. Learn more: https://webpack.js.org/configuration/mode/
+
+  14 warnings have detailed information that is not shown.
+  Use 'stats.errorDetails: true' resp. '--stats-error-details' to show it.
+
+  main (webpack 5.95.0) compiled with 15 warnings in 71331 ms
+
+webBase:
+  asset src/extensionWeb.js 6.46 MiB [emitted] [minimized] [big] (name: src/extensionWeb)
+  orphan modules 1.33 MiB [orphan] 1197 modules
+  runtime modules 1.25 KiB 6 modules
+  built modules 9.89 MiB [built]
+    javascript modules 5.99 MiB 900 modules
+    json modules 3.9 MiB
+      modules by path ../../node_modules/aws-sdk/apis/*.json 3.25 MiB 245 modules
+      modules by path ../core/dist/ 521 KiB 4 modules
+      modules by path ../../node_modules/browserify-sign/ 2.23 KiB
+        ../../node_modules/browserify-sign/browser/algorithms.json 2.07 KiB [built] [code generated]
+        ../../node_modules/browserify-sign/browser/curves.json 162 bytes [built] [code generated]
+      + 7 modules
+
+  WARNING in ../../node_modules/http2/lib/protocol/index.js 46:12-19
+  Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+   @ ../../node_modules/http2/lib/http.js 136:15-36
+   @ ../../node_modules/http2/lib/index.js 18:0-36
+   @ ../core/node_modules/@smithy/node-http-handler/dist-es/node-http2-handler.js 3:0-34 90:17-44 91:17-46
+   @ ../core/node_modules/@smithy/node-http-handler/dist-es/index.js 2:0-37 2:0-37
+   @ ../core/dist/src/shared/awsClientBuilderV3.js
+   @ ../core/dist/src/extension.js 77:29-67
+   @ ../core/dist/src/extensionWeb.js 9:20-42
+   @ ./src/extensionWeb.ts 5:0-91 7:9-20 10:8-21
+
+  WARNING in ../core/node_modules/@smithy/node-http-handler/dist-es/node-http2-handler.js 90:17-44
+  export 'constants' (imported as 'constants') was not found in 'http2' (possible exports: Agent, ClientRequest, IncomingMessage, IncomingRequest, IncomingResponse, OutgoingMessage, OutgoingRequest, OutgoingResponse, STATUS_CODES, Server, ServerResponse, createServer, get, globalAgent, http, https, protocol, raw, request, serializers)
+   @ ../core/node_modules/@smithy/node-http-handler/dist-es/index.js 2:0-37 2:0-37
+   @ ../core/dist/src/shared/awsClientBuilderV3.js
+   @ ../core/dist/src/extension.js 77:29-67
+   @ ../core/dist/src/extensionWeb.js 9:20-42
+   @ ./src/extensionWeb.ts 5:0-91 7:9-20 10:8-21
+
+  WARNING in ../core/node_modules/@smithy/node-http-handler/dist-es/node-http2-handler.js 91:17-46
+  export 'constants' (imported as 'constants') was not found in 'http2' (possible exports: Agent, ClientRequest, IncomingMessage, IncomingRequest, IncomingResponse, OutgoingMessage, OutgoingRequest, OutgoingResponse, STATUS_CODES, Server, ServerResponse, createServer, get, globalAgent, http, https, protocol, raw, request, serializers)
+   @ ../core/node_modules/@smithy/node-http-handler/dist-es/index.js 2:0-37 2:0-37
+   @ ../core/dist/src/shared/awsClientBuilderV3.js
+   @ ../core/dist/src/extension.js 77:29-67
+   @ ../core/dist/src/extensionWeb.js 9:20-42
+   @ ./src/extensionWeb.ts 5:0-91 7:9-20 10:8-21
+
+  WARNING in configuration
+  The 'mode' option has not been set, webpack will fallback to 'production' for this value.
+  Set 'mode' option to 'development' or 'production' to enable defaults for each environment.
+  You can also set it to 'none' to disable any default behavior. Learn more: https://webpack.js.org/configuration/mode/
+
+  WARNING in asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+  This can impact web performance.
+  Assets: 
+    src/extensionWeb.js (6.46 MiB)
+
+  WARNING in entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244 KiB). This can impact web performance.
+  Entrypoints:
+    src/extensionWeb (6.46 MiB)
+        src/extensionWeb.js
+
+  WARNING in webpack performance recommendations: 
+  You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+  For more info visit https://webpack.js.org/guides/code-splitting/
+
+  1 warning has detailed information that is not shown.
+  Use 'stats.errorDetails: true' resp. '--stats-error-details' to show it.
+
+  webBase (webpack 5.95.0) compiled with 7 warnings in 12110 ms

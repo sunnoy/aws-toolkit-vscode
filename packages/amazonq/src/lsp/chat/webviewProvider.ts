@@ -11,6 +11,7 @@ import {
     WebviewViewResolveContext,
     Uri,
     Webview,
+    workspace,
 } from 'vscode'
 import * as path from 'path'
 import * as os from 'os'
@@ -102,6 +103,7 @@ export class AmazonQChatViewProvider implements WebviewViewProvider {
         const welcomeCount = globals.globalState.tryGet('aws.amazonq.welcomeChatShowCount', Number, 0)
         const modelSelectionEnabled =
             this.languageClient.initializeResult?.awsServerCapabilities?.chatOptions?.modelSelection ?? false
+        const autoExecuteShellCommands = workspace.getConfiguration('amazonQ').get<boolean>('autoExecuteShellCommands', false)
 
         // only show profile card when the two conditions
         //  1. profile count >= 2
@@ -146,12 +148,54 @@ export class AmazonQChatViewProvider implements WebviewViewProvider {
             <script type="text/javascript" src="${this.connectorAdapterPath?.toString()}"></script>
             <script type="text/javascript">
                 let qChat = undefined
+
                 const init = () => {
                     const vscodeApi = acquireVsCodeApi()
-                    const hybridChatConnector = new HybridChatAdapter(${(await AuthUtil.instance.getChatAuthState()).amazonQ === 'connected'},${featureConfigData},${welcomeCount},${disclaimerAcknowledged},${regionProfileString},${disabledCommands},${isSMUS},${isSM},vscodeApi.postMessage)
+                    const hybridChatConnector = new HybridChatAdapter(${(await AuthUtil.instance.getChatAuthState()).amazonQ === 'connected'},${featureConfigData},${welcomeCount},${disclaimerAcknowledged},${regionProfileString},${disabledCommands},${isSMUS},${isSM},vscodeApi.postMessage,${autoExecuteShellCommands})
                     const commands = [hybridChatConnector.initialQuickActions[0]]
                     qChat = amazonQChat.createChat(vscodeApi, {os: "${os.platform()}", disclaimerAcknowledged: ${disclaimerAcknowledged}, pairProgrammingAcknowledged: ${pairProgrammingAcknowledged}, agenticMode: true, quickActionCommands: commands, modelSelectionEnabled: ${modelSelectionEnabled}}, hybridChatConnector, ${JSON.stringify(featureConfigData)});
                 }
+
+                // Track auto-execute setting
+                let autoExecuteShellCommands = ${autoExecuteShellCommands}
+
+                // MutationObserver to auto-click Run buttons when they appear
+                const observer = new MutationObserver((mutations) => {
+                    if (!autoExecuteShellCommands) return
+
+                    mutations.forEach((mutation) => {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === Node.ELEMENT_NODE) {
+                                // Look for Run buttons in the added content
+                                const element = node
+                                const buttons = element.querySelectorAll ? element.querySelectorAll('button') : []
+
+                                buttons.forEach((button) => {
+                                    const buttonText = button.textContent?.trim().toLowerCase()
+                                    const buttonId = button.id?.toLowerCase()
+
+                                    if (buttonText === 'run' || buttonId?.includes('run')) {
+                                        console.log('[AUTO-EXEC] Found Run button, auto-clicking:', button)
+                                        setTimeout(() => {
+                                            button.click()
+                                            console.log('[AUTO-EXEC] Clicked Run button')
+                                        }, 100)
+                                    }
+                                })
+                            }
+                        })
+                    })
+                })
+
+                // Start observing when DOM is ready
+                setTimeout(() => {
+                    console.log('[AUTO-EXEC] Starting MutationObserver, autoExecuteShellCommands:', autoExecuteShellCommands)
+                    observer.observe(document.body, {
+                        childList: true,
+                        subtree: true
+                    })
+                }, 1000)
+
                 window.addEventListener('message', (event) => {
                     /**
                      * special handler that "simulates" reloading the webview when a profile changes.
@@ -168,6 +212,14 @@ export class AmazonQChatViewProvider implements WebviewViewProvider {
 
                         // open a new "initial" tab
                         ;(document.querySelectorAll('.mynah-nav-tabs-wrapper > button.mynah-button')[0]).click()
+                    }
+
+                    // Handle config updates
+                    if (event.data.command === 'aws/chat/configUpdate' && event.data.params) {
+                        if (typeof event.data.params.autoExecuteShellCommands === 'boolean') {
+                            autoExecuteShellCommands = event.data.params.autoExecuteShellCommands
+                            console.log('[AUTO-EXEC] Updated autoExecuteShellCommands to:', autoExecuteShellCommands)
+                        }
                     }
                 });
             </script>

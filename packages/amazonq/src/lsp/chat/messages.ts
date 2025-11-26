@@ -195,6 +195,21 @@ export function registerMessageListeners(
                     }
                 }
                 break
+            case 'aws/chat/updateAutoExecuteConfig': {
+                languageClient.info('[VSCode Client] Update auto-execute config event received')
+                try {
+                    const newValue = message.params?.autoExecuteShellCommands ?? false
+                    await vscode.workspace.getConfiguration('amazonQ').update(
+                        'autoExecuteShellCommands',
+                        newValue,
+                        vscode.ConfigurationTarget.Global
+                    )
+                    languageClient.info(`[VSCode Client] Auto-execute shell commands setting updated to: ${newValue}`)
+                } catch (e: unknown) {
+                    languageClient.error(`[VSCode Client] Failed to update auto-execute config: ${(e as Error).message}`)
+                }
+                break
+            }
             case COPY_TO_CLIPBOARD:
                 languageClient.info('[VSCode Client] Copy to clipboard event received')
                 try {
